@@ -15,6 +15,8 @@ fakehttp -h www.example.com -i eth0
 
 上述命令中 `www.example.com` 为混淆域名，`eth0` 为需要绑定的网络接口。
 
+如果您不是 root 用户，请使用 `sudo` 执行。
+
 > 注：不能同时运行多个 `fakehttp`。目前仅支持绑定单个网络接口。
 
 
