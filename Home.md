@@ -2,7 +2,7 @@
 
 一个能将所有 TCP 连接混淆为 HTTP 协议的工具。使用 Netfilter Queue (NFQUEUE) 实现。
 
-> 注：该项目目前正处于初步开发阶段。
+> 注：该项目目前正处于初步开发阶段。交流群组：https://t.me/hellonatter 。
 
 
 ## 使用方法
