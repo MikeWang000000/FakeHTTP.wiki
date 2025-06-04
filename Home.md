@@ -22,7 +22,9 @@ fakehttp -h www.example.com -i eth0
 
 ## 适用平台
 
-Linux (内核版本 >= 3.6)
+**内核：** Linux >= 3.8
+
+**依赖：** iptables >= 1.4.20
 
 > 注：不支持 WSL，它的网络栈较为复杂，且缺少相关内核模块。建议选择普通虚拟机作为替代。
 
