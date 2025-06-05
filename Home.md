@@ -19,6 +19,12 @@ fakehttp -h www.example.com -i eth0
 
 > 注：不能同时运行多个 `fakehttp`。目前仅支持绑定单个网络接口。
 
+后台运行：
+
+```bash
+fakehttp -h www.example.com -i eth0 2>/tmp/fakehttp.log &
+```
+> 注：OpenWRT 路由器等存储空间有限设备，小心日志写满存储空间。
 
 ## 适用平台
 
