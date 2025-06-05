@@ -44,6 +44,7 @@ OpenWRT (iptables-legacy)：
 - `iptables-mod-nfqueue`
 - `iptables-mod-conntrack-extra`
 
+OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 
 ## 开源许可证
 GNU General Public License v3.0
