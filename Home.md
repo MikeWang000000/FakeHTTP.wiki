@@ -38,13 +38,10 @@ fakehttp -h www.example.com -i eth0 2>/tmp/fakehttp.log &
 
 例如 OpenWRT，嵌入式平台 Linux 的内核大多是精简过的。需要安装以下内核模块与 iptables 扩展。
 
-OpenWRT (iptables-nft)：
+最新 OpenWRT（使用 nft）：
 - `kmod-nft-queue`
-- `kmod-nf-conntrack`
-- `iptables-mod-nfqueue`
-- `iptables-mod-conntrack-extra`
 
-OpenWRT (iptables-legacy)：
+上古 OpenWRT (使用 iptables-legacy)：
 - `kmod-ipt-nfqueue`
 - `kmod-ipt-conntrack-extra`
 - `iptables-mod-nfqueue`
