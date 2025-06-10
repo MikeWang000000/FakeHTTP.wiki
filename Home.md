@@ -40,6 +40,7 @@ fakehttp -h www.example.com -i eth0 2>/tmp/fakehttp.log &
 
 最新 OpenWRT（使用 nft）：
 - `kmod-nft-queue`
+- `kmod-nfnetlink-queue`
 
 上古 OpenWRT (使用 iptables-legacy)：
 - `kmod-ipt-nfqueue`
