@@ -36,17 +36,17 @@ fakehttp -h www.example.com -i eth0 2>/tmp/fakehttp.log &
 
 ### 嵌入式平台
 
-例如 OpenWRT，嵌入式平台 Linux 的内核大多是精简过的。需要安装以下内核模块与 iptables 扩展。
+例如 OpenWRT，嵌入式平台 Linux 的内核大多是精简过的。需要使用以下命令安装相关内核模块与 iptables 扩展。
 
 最新 OpenWRT（使用 nft）：
-- `kmod-nft-queue`
-- `kmod-nfnetlink-queue`
+```sh
+opkg install nftables kmod-nft-queue
+```
 
-上古 OpenWRT (使用 iptables-legacy)：
-- `kmod-ipt-nfqueue`
-- `kmod-ipt-conntrack-extra`
-- `iptables-mod-nfqueue`
-- `iptables-mod-conntrack-extra`
+上古 OpenWRT (使用 iptables)：
+```sh
+opkg install iptables iptables-mod-conntrack-extra iptables-mod-nfqueue
+```
 
 OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 
