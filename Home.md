@@ -24,7 +24,7 @@ fakehttp -h www.example.com -i eth0
 ```bash
 fakehttp -h www.example.com -i eth0 -d -w /tmp/fakehttp.log
 ```
-> 注：OpenWRT 路由器等存储空间有限设备，小心日志写满存储空间。
+> 注：OpenWRT 路由器等存储空间有限设备，小心日志写满存储空间。您也可以使用 `-s` 选项不记录 IP 地址信息。
 
 ## 适用平台
 
