@@ -22,7 +22,7 @@ fakehttp -h www.example.com -i eth0
 后台运行：
 
 ```bash
-fakehttp -h www.example.com -i eth0 2>/tmp/fakehttp.log &
+fakehttp -h www.example.com -i eth0 -d -w /tmp/fakehttp.log
 ```
 > 注：OpenWRT 路由器等存储空间有限设备，小心日志写满存储空间。
 
@@ -56,13 +56,21 @@ OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 用法：fakehttp [选项]
 
 选项说明：
-  -h <主机名>         用于混淆的主机名（必需）
-  -i <网络接口>       网络接口名称（必需）
-  -m <标记>           设置 fwmark 以绕过队列
-  -n <编号>           netfilter 队列编号
-  -r <重复次数>       将生成的数据包重复 <重复次数> 次
-  -t <ttl值>          生成数据包的 TTL
-  -x <掩码>           设置 fwmark 的掩码
+  -4                 使用 IPv4
+  -6                 使用 IPv6
+  -d                 以守护进程方式运行
+  -f                 跳过防火墙规则
+  -h <主机名>        用于混淆的主机名（必需） 
+  -i <网络接口>      网络接口名称（必需） 
+  -k                 结束正在运行的进程
+  -m <标记>          用于绕过队列的 fwmark
+  -n <编号>          指定 netfilter 队列号
+  -r <重复次数>      将生成的数据包重复 <重复次数> 次 
+  -s                 启用静默模式
+  -t <ttl>           指定生成数据包的 TTL
+  -w <文件>          将日志写入 <文件>，而不是标准错误输出
+  -x <掩码>          设置 fwmark 的掩码
+  -z                 使用 iptables 命令，而不是 nft
 ```
 
 
