@@ -38,8 +38,6 @@ fakehttp -h www.example.com -i eth0 -d -w /tmp/fakehttp.log
 
 **依赖：** iptables >= 1.4.20
 
-> 注：不支持 WSL，它的网络栈较为复杂，且缺少相关内核模块。建议选择普通虚拟机作为替代。
-
 ### 嵌入式平台
 
 例如 OpenWRT，嵌入式平台 Linux 的内核大多是精简过的。需要使用以下命令安装相关内核模块与 iptables 扩展。
@@ -56,6 +54,13 @@ opkg install iptables iptables-mod-conntrack-extra iptables-mod-nfqueue
 
 OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 
+### WSL
+
+可以在最新版的 WSL2 内核上使用 FakeHTTP。如果出现缺少内核模块的提示，您的 WSL 内核可能不是最新，请执行以下命令更新 WSL2。
+
+```batch
+wsl --update
+```
 
 ## 命令说明
 ```
