@@ -52,6 +52,20 @@ opkg install nftables kmod-nft-queue
 opkg install iptables iptables-mod-conntrack-extra iptables-mod-nfqueue
 ```
 
+如果在安装依赖时，出现以下报错：
+```
+Collected errors:
+ * pkg_hash_check_unresolved: cannot find dependency kernel (= ...) for kmod-module
+ * pkg_hash_fetch_best_installation_candidate: Packages for kmod-module found, but incompatible with the architectures configured
+ * satisfy_dependencies_for: Cannot satisfy the following dependencies for pkg:
+ * 	kernel (= ...)
+ * opkg_install_cmd: Cannot install package pkg.
+```
+
+原因可能是：
+- 您正在使用官方原生正式版本 OpenWRT，但 opkg 源配置错误。（您需要更新 opkg 源）
+- 您正在使用定制化的固件，并且固件中缺少相关内核模块。（您需要重新编译并刷入新的固件）
+
 OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 
 ### WSL
