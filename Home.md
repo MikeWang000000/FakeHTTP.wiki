@@ -38,7 +38,7 @@ fakehttp -h www.example.com -i eth0 -d -w /tmp/fakehttp.log
 
 **内核：** Linux >= 3.8
 
-**依赖：** nft >= 0.9.6 或者 iptables >= 1.4.20
+**依赖：** nft >= 0.9.6 或者 iptables >= 1.4.20。OpenWRT 依赖见下文。
 
 ### 嵌入式平台
 
