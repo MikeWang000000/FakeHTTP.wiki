@@ -1,8 +1,19 @@
 # FakeHTTP
 
-一个能将所有 TCP 连接混淆为 HTTP 协议的工具。使用 Netfilter Queue (NFQUEUE) 实现。
+FakeHTTP 可以将你的所有 TCP 连接伪装为 HTTP 等协议以规避深度包检测 (DPI)，是一个基于 nftables / iptables 与 Netfilter Queue (NFQUEUE) 的网络工具。
 
-> 注：该项目目前正处于初步开发阶段。交流群组：https://t.me/hellonatter 。帖文：https://v2ex.com/t/1135702
+- 双方 TCP 通信时，您仅需在其中一端运行 FakeHTTP。
+- 用于伪装的 TCP 报文会在传输的路途中被丢弃。
+- FakeHTTP 不是网络隧道，它仅在 TCP 握手时工作。
+
+> 交流群组：https://t.me/hellonatter
+
+
+## 适用场景
+- 处于个人隐私、通信秘密考虑，不想让您的访问信息被未授权的 DPI 系统记录；
+- 通过协议伪装，提高或降低自身的 QoS 等级，达到提速或者降速效果；
+- 迷惑抓包工具，使其以伪装的协议解码；
+- 学习研究用途等
 
 
 ## 使用方法
@@ -13,11 +24,11 @@
 fakehttp -h www.example.com -i eth0
 ```
 
-上述命令中 `www.example.com` 为混淆域名，`eth0` 为需要绑定的网络接口。
+上述命令中 `www.example.com` 为 HTTP 混淆域名，`eth0` 为需要绑定的网络接口。
 
 如果您不是 root 用户，**请使用 `sudo` 执行**。
 
-> 注：不能同时运行多个 `fakehttp`。目前仅支持绑定单个网络接口。
+> 注：不能同时运行多个 `fakehttp`。
 
 后台运行：
 
@@ -78,26 +89,40 @@ OpenWRT 通常选择的网络接口是 `pppoe-wan`。
 wsl --update
 ```
 
+
 ## 命令说明
 ```
-用法：fakehttp [选项]
+Usage: fakehttp [options]
 
-选项说明：
-  -4                 使用 IPv4
-  -6                 使用 IPv6
+接口选项（Interface Options）:
+  -a                 作用于所有网络接口（忽略 -i）
+  -i <interface>     作用于指定的网络接口
+
+负载选项（Payload Options）:
+  -b <file>          使用二进制文件作为 TCP 负载
+  -e <hostname>      用于 HTTPS 混淆的主机名
+  -h <hostname>      用于 HTTP 混淆的主机名
+
+通用选项（General Options）:
+  -0                 处理入站连接
+  -1                 处理出站连接
+  -4                 处理 IPv4 连接
+  -6                 处理 IPv6 连接
   -d                 以守护进程方式运行
-  -f                 跳过防火墙规则
-  -h <主机名>        用于混淆的主机名（必需） 
-  -i <网络接口>      网络接口名称（必需） 
-  -k                 结束正在运行的进程
-  -m <标记>          用于绕过队列的 fwmark
-  -n <编号>          指定 netfilter 队列号
-  -r <重复次数>      将生成的数据包重复 <重复次数> 次 
+  -k                 杀掉正在运行的进程
   -s                 启用静默模式
-  -t <ttl>           指定生成数据包的 TTL
-  -w <文件>          将日志写入 <文件>，而不是标准错误输出
-  -x <掩码>          设置 fwmark 的掩码
-  -z                 使用 iptables 命令，而不是 nft
+  -w <file>          将日志写入 <file>，而不是标准错误输出
+
+高级选项（Advanced Options）:
+  -f                 跳过防火墙规则
+  -g                 禁用跃点数估算
+  -m <mark>          用于绕过队列的 fwmark
+  -n <number>        Netfilter 队列编号
+  -r <repeat>        重复生成的数据包 <repeat> 次
+  -t <ttl>           生成数据包的 TTL
+  -x <mask>          设置 fwmark 的掩码
+  -y <pct>           将 TTL 动态提升至估算跃点数的 <pct>%
+  -z                 使用 iptables 命令而不是 nft
 ```
 
 
